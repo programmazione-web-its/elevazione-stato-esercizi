@@ -1,5 +1,13 @@
-export default function Cart({ cartItems }) {
-  const total = cartItems.reduce((sum, a) => sum + a.price * a.quantity, 0)
+export default function Cart() {
+  // TODO: ricevi cartItems come prop
+
+  // Dati di esempio — sostituisci con la prop cartItems
+  const cartItems = [
+    { id: 1, name: 'Mela', price: 0.5 },
+    { id: 2, name: 'Pane', price: 1.2 },
+  ]
+
+  const total = cartItems.reduce((sum, a) => sum + a.price, 0)
   return (
     <div
       className='bg-white w-56 p-4 font-mono text-sm shadow-md'
@@ -21,7 +29,7 @@ export default function Cart({ cartItems }) {
         {cartItems?.map((el, i) => (
           <div key={i} className='flex justify-between'>
             <span>{el.name}</span>
-            <span>€ {(el.price * el.quantity).toFixed(2)}</span>
+            <span>€ {el.price.toFixed(2)}</span>
           </div>
         ))}
       </div>

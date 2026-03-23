@@ -1,4 +1,8 @@
-export default function TemperatureInput({ value, scale, onChange }) {
+export default function TemperatureInput({ onChange }) {
+  // TODO: ricevi scale value come props
+  const scale = 'C'
+  const value = 0
+
   const label = scale === 'C' ? 'Celsius' : 'Fahrenheit'
   const icon = scale === 'C' ? '🌡️' : '🔥'
 

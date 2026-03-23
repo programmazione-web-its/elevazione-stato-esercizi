@@ -4,58 +4,12 @@ const products = [
   { id: 3, name: 'Latte', price: 0.9 },
 ]
 
-import { useState } from 'react'
-import Display from './components/Display'
-import Controls from './components/Controls'
-import Cart from './components/Cart'
-import ProductList from './components/ProductList'
-import TemperatureInput from './components/TemperatureInput'
-
 function App() {
   // Da Celsius a Fahrenheit
   const toF = (c) => (c * 9) / 5 + 32
 
   // Da Fahrenheit a Celsius
   const toC = (f) => ((f - 32) * 5) / 9
-
-  /* Esercizio 1 */
-  const [count, setCount] = useState(0)
-  function handleIncrement() {
-    setCount((prev) => prev + 1)
-  }
-  function handleDecrement() {
-    setCount((prev) => prev - 1)
-  }
-
-  /* Esercizio 2 */
-  const [c, setC] = useState(0)
-  const [f, setF] = useState(toF(0))
-
-  function handleConveriontoC(e) {
-    setC(e)
-    setF(toF(e))
-  }
-
-  function handleConveriontoF(e) {
-    setF(e)
-    setC(toC(e))
-  }
-
-  /* Esercizio 3 */
-  const [cartProds, setCartProds] = useState([])
-
-  function addToCard(el) {
-    setCartProds((prev) => {
-      const exists = prev.find((item) => item.id === el.id)
-      if (exists) {
-        return prev.map((item) =>
-          item.id === el.id ? { ...item, quantity: item.quantity + 1 } : item,
-        )
-      } else {
-        return [...prev, { ...el, quantity: 1 }]
-      }
-    })
-  }
 
   return (
     <div className='min-h-screen bg-gray-100 flex flex-col gap-4 items-center justify-center'>
@@ -77,13 +31,7 @@ function App() {
             </li>
           </ul>
         </p>
-        <div>
-          <Display count={count} />
-          <Controls
-            onIncrement={handleIncrement}
-            onDecrement={handleDecrement}
-          />
-        </div>
+        <div>👉 Inserire qui i componenti per l'esercizio 1 👈</div>
       </div>
       <div className='bg-white rounded-2xl shadow-lg p-10 flex flex-col items-center gap-6'>
         <h2 className='text-2xl font-bold text-gray-700 tracking-wide'>
@@ -106,8 +54,7 @@ function App() {
           </ul>
         </p>
         <div className='flex items-center gap-3'>
-          <TemperatureInput value={c} scale='C' onChange={handleConveriontoC} />
-          <TemperatureInput value={f} scale='F' onChange={handleConveriontoF} />
+          👉 Inserire qui i componenti per l'esercizio 2 👈
         </div>
       </div>
       <div className='bg-white rounded-2xl shadow-lg p-10 flex flex-col items-center gap-6'>
@@ -134,8 +81,7 @@ function App() {
           </ul>
         </p>
         <div className='flex items-center gap-3'>
-          <ProductList products={products} onAdd={addToCard} />
-          <Cart cartItems={cartProds} />
+          👉 Inserire qui i componenti per l'esercizio 3 👈
         </div>
       </div>
     </div>
